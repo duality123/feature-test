@@ -1,3 +1,16 @@
+<h2>samba-assignment feature test</h2>
+<h5>What i've accomplished:</h5>
+<ul>
+<li>Architecture: Service pattern, bind interfaces via a Service Provider</li>
+<li>CRUD: Suppliers, Layups, Layers with payload validation</li>
+<li>Pagination for all components and search fiture for suppliers only</li>
+<li>Import/Export and import conflict resolver</li>
+<li>Unit tests for ( routes, controllers, services) including testing for import conflict resolver</li>
+<li>Auth/Gate for each endpoints</li>
+<li>Login fiture ( Sanctum JWT )</li>
+<li>User/admin gained via db seeder</li>
+</ul>
+
 # Feature Test Assignment
 
 ## 1. Instructions
