@@ -92,4 +92,9 @@ class LoginServiceTest extends TestCase
         $this->assertCount(1, $user->tokens);
         $this->assertNotEmpty($result['token']);
     }
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+    }
+
 }

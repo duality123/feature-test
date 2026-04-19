@@ -108,5 +108,85 @@ class SupplierServiceTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertEquals('application/json', $response->headers->get('Content-Type'));
     }
+
+    /** @test */
+    public function test_import_detects_conflicts()
+    {
+ 
+        $supplier = Supplier::factory()->create([
+            'name' => 'Supplier Test'
+        ]);
+
+        $file = \Illuminate\Http\UploadedFile::fake()->createWithContent(
+            'suppliers.json',
+            json_encode([
+                "name" => "Supplier Test", // same supplier
+                "layups" => [
+                    [
+                        "name" => "Layup 1",
+                        "layers" => [
+                            [
+                                "layer_order" => 1,
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ],
+                            [
+                                "layer_order" => 1, 
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ]
+                        ]
+                    ]
+                ]
+            ])
+        );
+
+        $conflictFile = \Illuminate\Http\UploadedFile::fake()->createWithContent(
+            'suppliers.json',
+            json_encode([
+                "name" => "Supplier Test", // same supplier
+                "layups" => [
+                    [
+                        "name" => "Layup 1",
+                        "layers" => [
+                            [
+                                "layer_order" => 1,
+                                "width" => 100,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ],
+                            [
+                                "layer_order" => 1, 
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ]
+                        ]
+                    ]
+                ]
+            ])
+        );
+
+        $this->service->import($file);
+        $result = $this->service->import($conflictFile);
+        $this->assertArrayHasKey('conflicts', $result);
+
+        $this->assertNotEmpty($result['conflicts']); 
+    }
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+    }
+
 }
+
+
+
+
 

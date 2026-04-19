@@ -10,19 +10,18 @@ class LoginRoutesTest extends TestCase
 {
     use RefreshDatabase;
     /** @test */
-    public function login_route_is_accessible()
+    public function test_login_route_is_accessible()
     {
         $response = $this->postJson('/api/login', [
             'email' => 'test@example.com',
             'password' => 'password'
         ]);
 
-        // just make sure route exists
         $this->assertNotEquals(404, $response->getStatusCode());
     }
 
     /** @test */
-    public function user_can_login_with_valid_credentials()
+    public function test_user_can_login_with_valid_credentials()
     {
         $user = User::factory()->create([
             'email' => 'test@example.com',
@@ -44,7 +43,7 @@ class LoginRoutesTest extends TestCase
     }
 
     /** @test */
-    public function login_fails_with_invalid_credentials()
+    public function test_login_fails_with_invalid_credentials()
     {
         $user = User::factory()->create([
             'email' => 'test@example.com',
@@ -64,7 +63,7 @@ class LoginRoutesTest extends TestCase
     }
 
     /** @test */
-    public function login_fails_with_missing_fields()
+    public function test_login_fails_with_missing_fields()
     {
         $response = $this->postJson('/api/login', []);
 
@@ -77,7 +76,7 @@ class LoginRoutesTest extends TestCase
     }
 
     /** @test */
-    public function login_fails_with_invalid_email_format()
+    public function test_login_fails_with_invalid_email_format()
     {
         $response = $this->postJson('/api/login', [
             'email' => 'not-an-email',

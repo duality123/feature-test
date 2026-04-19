@@ -22,7 +22,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function unauthenticated_user_cannot_access_layups()
+    public function test_unauthenticated_user_cannot_access_layups()
     {
         $supplier = Supplier::factory()->create();
 
@@ -31,7 +31,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_list_layups()
+    public function test_authenticated_user_can_list_layups()
     {
         $this->authenticate();
 
@@ -43,7 +43,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_create_layup()
+    public function test_authenticated_user_can_create_layup()
     {
         $this->authenticate();
 
@@ -57,7 +57,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_view_layup()
+    public function test_authenticated_user_can_view_layup()
     {
         $this->authenticate();
 
@@ -73,7 +73,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_update_layup()
+    public function test_authenticated_user_can_update_layup()
     {
         $this->authenticate();
 
@@ -91,7 +91,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_delete_layup()
+    public function test_authenticated_user_can_delete_layup()
     {
         $this->authenticate();
 
@@ -107,7 +107,7 @@ class CltLayupRoutesTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_404_if_layup_not_belongs_to_supplier()
+    public function test_returns_404_if_layup_not_belongs_to_supplier()
     {
         $this->authenticate();
 

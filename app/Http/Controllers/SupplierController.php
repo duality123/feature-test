@@ -75,12 +75,17 @@ class SupplierController extends Controller
         ]);
 
         $result = $this->service->import($request->file('file'));
-
-        return response()->json($result, 200);
+        $statusCode = 200;
+        if(!empty($result["conflicts"])){
+            $statusCode= 422;
+        }
+        return response()->json($result, $statusCode);
     }
 
     public function export(Supplier $supplier): StreamedResponse
     {
         return $this->service->export($supplier);
     }
+
+
 }

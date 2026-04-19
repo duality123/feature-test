@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use App\Utils\JsonFileHandler;
 class SupplierService implements SupplierServiceInterface
 {
+    
     public function getPaginated(
         int $page = 1,
         int $limit = 10,
@@ -152,4 +153,5 @@ class SupplierService implements SupplierServiceInterface
         ]);
     }
 }
+
 

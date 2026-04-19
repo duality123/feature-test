@@ -22,7 +22,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function unauthenticated_user_cannot_access_layers()
+    public function test_unauthenticated_user_cannot_access_layers()
     {
         $supplier = Supplier::factory()->create();
         $layup = CltLayup::factory()->create([
@@ -33,7 +33,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_list_layers()
+    public function test_authenticated_user_can_list_layers()
     {
         $this->authenticate();
 
@@ -51,7 +51,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_create_layer()
+    public function test_authenticated_user_can_create_layer()
     {
         $this->authenticate();
 
@@ -75,7 +75,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_view_layer()
+    public function test_authenticated_user_can_view_layer()
     {
         $this->authenticate();
 
@@ -97,7 +97,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_update_layer()
+    public function test_authenticated_user_can_update_layer()
     {
         $this->authenticate();
 
@@ -122,7 +122,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function authenticated_user_can_delete_layer()
+    public function test_authenticated_user_can_delete_layer()
     {
         $this->authenticate();
 
@@ -144,7 +144,7 @@ class CltLayerRoutesTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_404_if_layer_not_belongs_to_layup()
+    public function test_returns_404_if_layer_not_belongs_to_layup()
     {
         $this->authenticate();
 

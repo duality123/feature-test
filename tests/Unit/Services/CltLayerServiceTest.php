@@ -88,4 +88,9 @@ class CltLayerServiceTest extends TestCase
 
         $this->assertNotNull($result->layup);
     }
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+    }
+
 }

@@ -58,7 +58,7 @@ class SupplierControllerTest extends TestCase
             ->shouldReceive('findWithRelations')
             ->once()
             ->with($supplier)
-            ->andReturn($resultSupplier); // ✅ must be Supplier
+            ->andReturn($resultSupplier);
 
         $response = $this->controller->show($supplier);
 
@@ -124,17 +124,148 @@ class SupplierControllerTest extends TestCase
 
         $this->assertEquals(204, $response->getStatusCode());
     }
-
     /** @test */
-    public function test_imports_file()
+    public function test_duplicate_imports_file()
     {
-        $file = UploadedFile::fake()->create('suppliers.json', 10, 'application/json');
+        $file = UploadedFile::fake()->createWithContent(
+            'suppliers.json',
+            json_encode([
+                "name" => "Supplier Test",
+                "layups" => [
+                    [
+                        "name" => "Layup 1",
+                        "layers" => [
+                            [
+                                "layer_order" => 1,
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ],
+                            [
+                                "layer_order" => 2,
+                                "width" => 20,
+                                "angle" => 20,
+                                "name" => "Layer 3",
+                                "thickness" => 0.4
+                            ]
+                        ]
+                    ]
+                ]
+            ])
+        );
+     
+        $this->service
+            ->shouldReceive('import')
+            ->once()
+            ->with(Mockery::type(UploadedFile::class))
+            ->andReturn([
+                'conflicts' => [] // important for 200 response
+            ]);
+
+        $request = Request::create('/import', 'POST', [], [], [
+            'file' => $file
+        ]);
+
+        $response = $this->controller->import($request);
+
+        $conflictFile = UploadedFile::fake()->createWithContent(
+            'suppliers.json',
+            json_encode([
+                "name" => "Supplier Test",
+                "layups" => [
+                    [
+                        "name" => "Layup 1",
+                        "layers" => [
+                            [
+                                "layer_order" => 2,
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ],
+                            [
+                                "layer_order" => 2,
+                                "width" => 20,
+                                "angle" => 20,
+                                "name" => "Layer 3",
+                                "thickness" => 0.4
+                            ]
+                        ]
+                    ]
+                ]
+            ])
+        );
 
         $this->service
             ->shouldReceive('import')
             ->once()
-            ->with($file)
-            ->andReturn(['success' => true]);
+            ->with(Mockery::type(UploadedFile::class))
+            ->andReturn([
+                'conflicts' => [
+                        'layup' => "Layup 1",
+                        'existing' => [
+                            'layer_order' => 1,
+                            'thickness' => 0.5,
+                            'width' => 10,
+                            'angle' => 90,
+                        ],
+                        'incoming' => [
+                            'layer_order' => 2,
+                            'thickness' => 0.5,
+                            'width' => 10,
+                            'angle' => 90,
+                        ]
+                    ]
+            ]);
+        $requestConflict = Request::create('/import', 'POST', [], [], [
+            'file' => $conflictFile
+        ]);
+
+        $responseConflict = $this->controller->import($requestConflict);
+
+        $this->assertInstanceOf(JsonResponse::class, $responseConflict);
+        $this->assertEquals(422, $responseConflict->getStatusCode());
+    }
+    /** @test */
+    public function test_imports_file()
+    {
+        $file = UploadedFile::fake()->createWithContent(
+            'suppliers.json',
+            json_encode([
+                "name" => "Supplier Test",
+                "layups" => [
+                    [
+                        "name" => "Layup 1",
+                        "layers" => [
+                            [
+                                "layer_order" => 1,
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ],
+                            [
+                                "layer_order" => 1,
+                                "width" => 10,
+                                "angle" => 90,
+                                "name" => "Layer A",
+                                "thickness" => 0.5
+                            ]
+                        ]
+                    ]
+                ]
+            ])
+        );
+
+     
+        $this->service
+            ->shouldReceive('import')
+            ->once()
+            ->with(Mockery::type(UploadedFile::class))
+            ->andReturn([
+                'conflicts' => [] // important for 200 response
+            ]);
 
         $request = Request::create('/import', 'POST', [], [], [
             'file' => $file
@@ -171,4 +302,8 @@ class SupplierControllerTest extends TestCase
         Mockery::close();
         parent::tearDown();
     }
+
+
+
 }
+
