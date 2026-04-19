@@ -133,7 +133,7 @@ class SupplierServiceTest extends TestCase
                                 "thickness" => 0.5
                             ],
                             [
-                                "layer_order" => 1, 
+                                "layer_order" => 1,
                                 "width" => 10,
                                 "angle" => 90,
                                 "name" => "Layer A",

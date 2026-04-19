@@ -125,8 +125,8 @@ class SupplierRoutesTest extends TestCase
                         "layers" => [
                             [
                                 "id" => 100,
-                                "layer_order" => 10,
-                                "width" => 9,
+                                "layer_order" => 9,
+                                "width" => 10,
                                 "angle" => 192,
                                 "name" => "Layer A",
                                 "thickness" => 0.5
@@ -141,7 +141,7 @@ class SupplierRoutesTest extends TestCase
         ]);
 
 
-        $this->assertEquals(200, $responseConflict->getStatusCode());
+        $this->assertEquals(422, $responseConflict->getStatusCode());
     }
 
     /** @test */

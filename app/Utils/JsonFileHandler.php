@@ -48,7 +48,6 @@ class JsonFileHandler
     private function mapLayerData(array $data): array
     {
         return [
-            'name' => $data['name'],
             'layer_order' => $data['layer_order'],
             'thickness' => $data['thickness'] ?? 0,
             'width' => $data['width'] ?? 0,
@@ -61,6 +60,7 @@ class JsonFileHandler
         return [
             'layup' => $layup->name,
             'existing' => [
+                'id' => $existing->id,
                 'layer_order' => $existing->layer_order,
                 'thickness' => $existing->thickness,
                 'width' => $existing->width,

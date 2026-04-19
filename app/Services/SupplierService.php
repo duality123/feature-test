@@ -129,15 +129,24 @@ class SupplierService implements SupplierServiceInterface
         $data = [
             'id' => $supplier->id,
             'name' => $supplier->name,
+            'created_at' => $supplier->created_at,
+            "updated_at" => $supplier->updated_at,
             'layups' => $supplier->layups->map(function ($layup) {
                 return [
                     'id' => $layup->id,
                     'name' => $layup->name,
+                    'created_at' => $layup->created_at,
+                    "updated_at" => $layup->updated_at,
                     'layers' => $layup->layers->map(function ($layer) {
                         return [
                             'id' => $layer->id,
-                            'name' => $layer->name,
+                            "layup_id"=> $layer->layup_id,
+                            'layer_order' => $layer->layer_order,
                             'thickness' => $layer->thickness,
+                            'angle' => $layer->angle,
+                            'width' => $layer->width,
+                            'created_at' => $layer->created_at,
+                            "updated_at" => $layer->updated_at,
                         ];
                     })->values(),
                 ];

@@ -9,6 +9,7 @@
 <li>Auth/Gate for each endpoints</li>
 <li>Login fiture ( Sanctum JWT )</li>
 <li>User/admin gained via db seeder</li>
+<li>Demo video: https://drive.google.com/drive/folders/1hHC2Iowl4Uf5fnsQycIsN302O--8nRXo?usp=sharing</li>
 </ul>
 
 # Feature Test Assignment
