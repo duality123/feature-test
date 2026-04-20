@@ -5,11 +5,12 @@
 <li>CRUD: Suppliers, Layups, Layers with payload validation</li>
 <li>Pagination for all components and search fiture for suppliers only</li>
 <li>Import/Export and import conflict resolver</li>
-<li>Unit tests for ( routes, controllers, services) including testing for import conflict resolver</li>
+<li>Unit tests for ( routes, controllers, services) including testing for export, import, and conflict resolver</li>
 <li>Auth/Gate for each endpoints</li>
 <li>Login fiture ( Sanctum JWT )</li>
 <li>User/admin gained via db seeder</li>
 <li>Demo video: https://drive.google.com/drive/folders/1hHC2Iowl4Uf5fnsQycIsN302O--8nRXo?usp=sharing</li>
+<li>I also completed the optional threejs challange, its on the branch samba-threejs_assignment or this link: https://github.com/duality123/feature-test/tree/samba-threejs_assignment.</li>
 </ul>
 
 # Feature Test Assignment
